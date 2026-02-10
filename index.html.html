@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechLearn - منصة دورات تكنولوجيا مجانية</title>
+    <meta name="description" content="منصة دورات تكنولوجيا مجانية مع شهادات معتمدة في الذكاء الاصطناعي، البرمجة، الأمن السيبراني والمزيد">
+    <meta name="keywords" content="دورات مجانية, تكنولوجيا, ذكاء اصطناعي, برمجة, أمن سيبراني, شهادات معتمدة">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2563eb",
+                        secondary: "#1e40af",
+                        accent: "#3b82f6",
+                        dark: "#1e293b",
+                        light: "#f8fafc"
+                    },
+                    fontFamily: {
+                        'arabic': ['"Noto Sans Arabic"', 'sans-serif'],
+                        'english': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+        }
+        
+        .lang-en {
+            font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .course-card {
+            transition: all 0.3s ease;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Language Switcher -->
+    <div class="bg-dark text-white py-2">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <div class="text-sm">
+                    <span class="lang-en hidden">Switch to Arabic</span>
+                    <span class="lang-ar">تبديل إلى الإنجليزية</span>
+                </div>
+                <button id="langToggle" class="bg-accent hover:bg-secondary px-4 py-1 rounded-lg text-sm transition duration-300">
+                    <i class="fas fa-language mr-2"></i>
+                    <span class="lang-en hidden">العربية</span>
+                    <span class="lang-ar">English</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="bg-primary text-white p-3 rounded-lg">
+                        <i class="fas fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-dark">TechLearn</h1>
+                        <p class="text-gray-600 text-sm lang-en hidden">Free Tech Courses Platform</p>
+                        <p class="text-gray-600 text-sm lang-ar">منصة دورات تكنولوجيا مجانية</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Menu -->
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="#" class="nav-link text-dark hover:text-primary font-medium transition duration-300 lang-en hidden">Home</a>
+                    <a href="#" class="nav-link text-dark hover:text-primary font-medium transition duration-300 lang-ar">الرئيسية</a>
+                    
+                    <a href="#" class="nav-link text-dark hover:text-primary font-medium transition duration-300 lang-en hidden">Courses</a>
+                    <a href="#" class="nav-link text-dark hover:text-primary font-medium transition duration-300 lang-ar">الدورات</a>
+                    
+                    <a href="#" class="nav-link text-dark hover:text-primary font-medium transition duration-300 lang-en hidden">Certificates</a>
+                    <a href="#" class="nav-link text-dark hover:text-primary font-medium transition duration-300 lang-ar">الشهادات</a>
+                    
+                    <a href="#" class="nav-link text-dark hover:text-primary font-medium transition duration-300 lang-en hidden">About</a>
+                    <a href="#" class="nav-link text-dark hover:text-primary font-medium transition duration-300 lang-ar">من نحن</a>
+                    
+                    <a href="#" class="nav-link text-dark hover:text-primary font-medium transition duration-300 lang-en hidden">Contact</a>
+                    <a href="#" class="nav-link text-dark hover:text-primary font-medium transition duration-300 lang-ar">اتصل بنا</a>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button class="bg-primary hover:bg-secondary text-white px-6 py-2 rounded-lg transition duration-300 lang-en hidden">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </button>
+                    <button class="bg-primary hover:bg-secondary text-white px-6 py-2 rounded-lg transition duration-300 lang-ar">
+                        <i class="fas fa-sign-in-alt ml-2"></i>تسجيل الدخول
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-dark text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 space-y-4">
+                <a href="#" class="block text-dark hover:text-primary font-medium py-2 lang-en hidden">Home</a>
+                <a href="#" class="block text-dark hover:text-primary font-medium py-2 lang-ar">الرئيسية</a>
+                
+                <a href="#" class="block text-dark hover:text-primary font-medium py-2 lang-en hidden">Courses</a>
+                <a href="#" class="block text-dark hover:text-primary font-medium py-2 lang-ar">الدورات</a>
+                
+                <a href="#" class="block text-dark hover:text-primary font-medium py-2 lang-en hidden">Certificates</a>
+                <a href="#" class="block text-dark hover:text-primary font-medium py-2 lang-ar">الشهادات</a>
+                
+                <a href="#" class="block text-dark hover:text-primary font-medium py-2 lang-en hidden">About</a>
+                <a href="#" class="block text-dark hover:text-primary font-medium py-2 lang-ar">من نحن</a>
+                
+                <a href="#" class="block text-dark hover:text-primary font-medium py-2 lang-en hidden">Contact</a>
+                <a href="#" class="block text-dark hover:text-primary font-medium py-2 lang-ar">اتصل بنا</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-secondary text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-1/2 mb-10 lg:mb-0">
+                    <h2 class="text-4xl lg:text-5xl font-bold mb-6 lang-en hidden">
+                        Master Technology Skills with Free Certified Courses
+                    </h2>
+                    <h2 class="text-4xl lg:text-5xl font-bold mb-6 lang-ar">
+                        أتقن مهارات التكنولوجيا مع دورات معتمدة مجانية
+                    </h2>
+                    
+                    <p class="text-xl mb-8 opacity-90 lang-en hidden">
+                        Learn AI, Programming, Cybersecurity and more. Get certified with exams and earn recognized certificates from top platforms.
+                    </p>
+                    <p class="text-xl mb-8 opacity-90 lang-ar">
+                        تعلم الذكاء الاصطناعي، البرمجة، الأمن السيبراني والمزيد. احصل على شهادات معتمدة من خلال امتحانات معترف بها من أفضل المنصات العالمية.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-white text-primary hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold text-lg transition duration-300 lang-en hidden">
+                            <i class="fas fa-play-circle mr-2"></i>Start Learning
+                        </button>
+                        <button class="bg-white text-primary hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold text-lg transition duration-300 lang-ar">
+                            <i class="fas fa-play-circle ml-2"></i>ابدأ التعلم الآن
+                        </button>
+                        
+                        <button class="bg-transparent border-2 border-white hover:bg-white hover:text-primary px-8 py-3 rounded-lg font-semibold text-lg transition duration-300 lang-en hidden">
+                            <i class="fas fa-eye mr-2"></i>View Courses
+                        </button>
+                        <button class="bg-transparent border-2 border-white hover:bg-white hover:text-primary px-8 py-3 rounded-lg font-semibold text-lg transition duration-300 lang-ar">
+                            <i class="fas fa-eye ml-2"></i>عرض الدورات
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                        <div class="flex items-center mb-6">
+                            <div class="bg-white text-primary p-3 rounded-full mr-4">
+                                <i class="fas fa-award text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold lang-en hidden">Certified Learning Path</h3>
+                                <h3 class="text-2xl font-bold lang-ar">مسار تعليمي معتمد</h3>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center font-bold">1</div>
+                                <div class="mr-4">
+                                    <h4 class="font-bold text-lg lang-en hidden">Choose Your Course</h4>
+                                    <h4 class="font-bold text-lg lang-ar">اختر دورتك</h4>
+                                    <p class="text-white/80 text-sm lang-en hidden">Select from AI, Programming, Cybersecurity</p>
+                                    <p class="text-white/80 text-sm lang-ar">اختر من الذكاء الاصطناعي، البرمجة، الأمن السيبراني</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center font-bold">2</div>
+                                <div class="mr-4">
+                                    <h4 class="font-bold text-lg lang-en hidden">Complete Lessons & Exercises</h4>
+                                    <h4 class="font-bold text-lg lang-ar">أكمل الدروس والتمارين</h4>
+                                    <p class="text-white/80 text-sm lang-en hidden">Interactive learning with practical examples</p>
+                                    <p class="text-white/80 text-sm lang-ar">تعلم تفاعلي مع أمثلة عملية</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center font-bold">3</div>
+                                <div class="mr-4">
+                                    <h4 class="font-bold text-lg lang-en hidden">Take Final Exam</h4>
+                                    <h4 class="font-bold text-lg lang-ar">اختبار نهائي</h4>
+                                    <p class="text-white/80 text-sm lang-en hidden">Comprehensive assessment of your skills</p>
+                                    <p class="text-white/80 text-sm lang-ar">تقييم شامل لمهاراتك</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center font-bold">4</div>
+                                <div class="mr-4">
+                                    <h4 class="font-bold text-lg lang-en hidden">Get Certified</h4>
+                                    <h4 class="font-bold text-lg lang-ar">احصل على شهادتك</h4>
+                                    <p class="text-white/80 text-sm lang-en hidden">Receive recognized certificate from partner platforms</p>
+                                    <p class="text-white/80 text-sm lang-ar">احصل على شهادة معتمدة من منصات عالمية</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold lang-en hidden">POPULAR CATEGORIES</span>
+                <span class="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold lang-ar">الفئات الأكثر شيوعاً</span>
+                
+                <h2 class="text-3xl lg:text-4xl font-bold text-dark mt-4 mb-6 lang-en hidden">
+                    Explore Our Free Tech Courses
+                </h2>
+                <h2 class="text-3xl lg:text-4xl font-bold text-dark mt-4 mb-6 lang-ar">
+                    اكتشف دوراتنا التكنولوجية المجانية
+                </h2>
+                
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg lang-en hidden">
+                    All courses include video lessons, practical exercises, final exams, and internationally recognized certificates
+                </p>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg lang-ar">
+                    جميع الدورات تشمل دروس فيديو، تمارين عملية، امتحانات نهائية، وشهادات معترف بها دولياً
+                </p>
+            </div>
+
+            <!-- Course Categories -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white rounded-xl shadow-lg p-6 course-card border-t-4 border-primary">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-primary/10 text-primary p-3 rounded-lg mr-4">
+                            <i class="fas fa-robot text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-dark lang-en hidden">Artificial Intelligence</h3>
+                            <h3 class="text-xl font-bold text-dark lang-ar">الذكاء الاصطناعي</h3>
+                            <p class="text-gray-600 text-sm lang-en hidden">12 Courses Available</p>
+                            <p class="text-gray-600 text-sm lang-ar">12 دورة متاحة</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4 lang-en hidden">
+                        Learn Machine Learning, Deep Learning, NLP, Computer Vision and AI applications
+                    </p>
+                    <p class="text-gray-600 mb-4 lang-ar">
+                        تعلم التعلم الآلي، التعلم العميق، معالجة اللغة الطبيعية، الرؤية الحاسوبية وتطبيقات الذكاء الاصطناعي
+                    </p>
+                    <button class="text-primary hover:text-secondary font-semibold flex items-center lang-en hidden">
+                        Explore Courses <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    <button class="text-primary hover:text-secondary font-semibold flex items-center lang-ar">
+                        استكشف الدورات <i class="fas fa-arrow-left mr-2"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 course-card border-t-4 border-accent">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-accent/10 text-accent p-3 rounded-lg mr-4">
+                            <i class="fas fa-code text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-dark lang-en hidden">Programming</h3>
+                            <h3 class="text-xl font-bold text-dark lang-ar">البرمجة</h3>
+                            <p class="text-gray-600 text-sm lang-en hidden">18 Courses Available</p>
+                            <p class="text-gray-600 text-sm lang-ar">18 دورة متاحة</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4 lang-en hidden">
+                        Master Python, JavaScript, Web Development, Mobile Apps and Software Engineering
+                    </p>
+                    <p class="text-gray-600 mb-4 lang-ar">
+                        أتقن بايثون، جافاسكريبت، تطوير الويب، تطبيقات الموبايل وهندسة البرمجيات
+                    </p>
+                    <button class="text-primary hover:text-secondary font-semibold flex items-center lang-en hidden">
+                        Explore Courses <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    <button class="text-primary hover:text-secondary font-semibold flex items-center lang-ar">
+                        استكشف الدورات <i class="fas fa-arrow-left mr-2"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 course-card border-t-4 border-green-500">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-green-500/10 text-green-600 p-3 rounded-lg mr-4">
+                            <i class="fas fa-shield-alt text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-dark lang-en hidden">Cybersecurity</h3>
+                            <h3 class="text-xl font-bold text-dark lang-ar">الأمن السيبراني</h3>
+                            <p class="text-gray-600 text-sm lang-en hidden">9 Courses Available</p>
+                            <p class="text-gray-600 text-sm lang-ar">9 دورات متاحة</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4 lang-en hidden">
+                        Learn Ethical Hacking, Network Security, Cryptography and Security Best Practices
+                    </p>
+                    <p class="text-gray-600 mb-4 lang-ar">
+                        تعلم الاختراق الأخلاقي، أمن الشبكات، التشفير وأفضل ممارسات الأمن السيبراني
+                    </p>
+                    <button class="text-primary hover:text-secondary font-semibold flex items-center lang-en hidden">
+                        Explore Courses <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    <button class="text-primary hover:text-secondary font-semibold flex items-center lang-ar">
+                        استكشف الدورات <i class="fas fa-arrow-left mr-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Course List -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-dark mb-8 lang-en hidden">Featured Courses with Certificates</h3>
+                <h3 class="text-2xl font-bold text-dark mb-8 lang-ar">دورات مميزة مع شهادات</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="coursesContainer">
+                    <!-- Courses will be loaded here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- View All Button -->
+            <div class="text-center">
+                <button class="bg-primary hover:bg-secondary text-white px-8 py-3 rounded-lg font-semibold text-lg transition duration-300 lang-en hidden">
+                    <i class="fas fa-book-open mr-2"></i>View All Courses
+                </button>
+                <button class="bg-primary hover:bg-secondary text-white px-8 py-3 rounded-lg font-semibold text-lg transition duration-300 lang-ar">
+                    <i class="fas fa-book-open ml-2"></i>عرض جميع الدورات
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certification Process -->
+    <section class="bg-light py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold text-dark mb-6 lang-en hidden">
+                    Get Certified in 4 Simple Steps
+                </h2>
+                <h2 class="text-3xl lg:text-4xl font-bold text-dark mb-6 lang-ar">
+                    احصل على شهادتك في 4 خطوات بسيطة
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg lang-en hidden">
+                    Our certification process is designed to validate your skills and provide recognized credentials
+                </p>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg lang-ar">
+                    تم تصميم عملية الشهادة لدينا للتحقق من مهاراتك وتقديم شهادات معترف بها
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+                    <div class="bg-primary/10 text-primary w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-video text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4 lang-en hidden">Watch Lessons</h3>
+                    <h3 class="text-xl font-bold text-dark mb-4 lang-ar">شاهد الدروس</h3>
+                    <p class="text-gray-600 lang-en hidden">
+                        High-quality video lessons with practical examples and exercises
+                    </p>
+                    <p class="text-gray-600 lang-ar">
+                        دروس فيديو عالية الجودة مع أمثلة عملية وتمارين
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+                    <div class="bg-primary/10 text-primary w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-laptop-code text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4 lang-en hidden">Practice Exercises</h3>
+                    <h3 class="text-xl font-bold text-dark mb-4 lang-ar">تدرب على التمارين</h3>
+                    <p class="text-gray-600 lang-en hidden">
+                        Hands-on coding exercises and projects to apply your knowledge
+                    </p>
+                    <p class="text-gray-600 lang-ar">
+                        تمارين برمجية عملية ومشاريع لتطبيق معرفتك
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+                    <div class="bg-primary/10 text-primary w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-file-alt text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4 lang-en hidden">Take Final Exam</h3>
+                    <h3 class="text-xl font-bold text-dark mb-4 lang-ar">اختبار نهائي</h3>
+                    <p class="text-gray-600 lang-en hidden">
+                        Comprehensive exam covering all course material with passing score required
+                    </p>
+                    <p class="text-gray-600 lang-ar">
+                        امتحان شامل يغطي جميع مواد الدورة مع متطلبات درجة النجاح
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center">
+                    <div class="bg-primary/10 text-primary w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-award text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4 lang-en hidden">Get Certificate</h3>
+                    <h3 class="text-xl font-bold text-dark mb-4 lang-ar">احصل على الشهادة</h3>
+                    <p class="text-gray-600 lang-en hidden">
+                        Download your digital certificate or request a printed version
+                    </p>
+                    <p class="text-gray-600 lang-ar">
+                        حمّل شهادتك الرقمية أو اطلب نسخة مطبوعة
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner Platforms -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold text-dark mb-6 lang-en hidden">
+                    Recognized by Leading Platforms
+                </h2>
+                <h2 class="text-3xl lg:text-4xl font-bold text-dark mb-6 lang-ar">
+                    معتمد من أفضل المنصات العالمية
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg lang-en hidden">
+                    Our certificates are recognized and valued by top technology companies and educational institutions
+                </p>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg lang-ar">
+                    شهاداتنا معترف بها ومقدرة من قبل أفضل شركات التكنولوجيا والمؤسسات التعليمية
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="text-3xl text-gray-800 mb-2">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <span class="font-bold text-dark lang-en hidden">Google</span>
+                        <span class="font-bold text-dark lang-ar">جوجل</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="text-3xl text-gray-800 mb-2">
+                            <i class="fab fa-microsoft"></i>
+                        </div>
+                        <span class="font-bold text-dark lang-en hidden">Microsoft</span>
+                        <span class="font-bold text-dark lang-ar">مايكروسوفت</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="text-3xl text-gray-800 mb-2">
+                            <i class="fab fa-aws"></i>
+                        </div>
+                        <span class="font-bold text-dark lang-en hidden">AWS</span>
+                        <span class="font-bold text-dark lang-ar">أمازون</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="text-3xl text-gray-800 mb-2">
+                            <i class="fab fa-linux"></i>
+                        </div>
+                        <span class="font-bold text-dark lang-en hidden">Linux Foundation</span>
+                        <span class="font-bold text-dark lang-ar">مؤسسة لينكس</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="text-3xl text-gray-800 mb-2">
+                            <i class="fab fa-ibm"></i>
+                        </div>
+                        <span class="font-bold text-dark lang-en hidden">IBM</span>
+                        <span class="font-bold text-dark lang-ar">آي بي إم</span>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="text-3xl text-gray-800 mb-2">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <span class="font-bold text-dark lang-en hidden">Coursera</span>
+                        <span class="font-bold text-dark lang-ar">كورسيرا</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="bg-dark text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-6 lang-en hidden">
+                    What Our Students Say
+                </h2>
+                <h2 class="text-3xl lg:text-4xl font-bold mb-6 lang-ar">
+                    ماذا يقول طلابنا
+                </h2>
+                <p class="text-gray-300 max-w-2xl mx-auto text-lg lang-en hidden">
+                    Join thousands of students who have transformed their careers with our free certified courses
+                </p>
+                <p class="text-gray-300 max-w-2xl mx-auto text-lg lang-ar">
+                    انضم إلى آلاف الطلاب الذين غيروا مسارهم المهني من خلال دوراتنا المعتمدة المجانية
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8">
+                    <div class="flex items-center mb-6">
+                        <img src="https://picsum.photos/60?random=1" alt="Student" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-lg">أحمد محمد</h4>
+                            <p class="text-gray-300 text-sm">مطور برمجيات</p>
+                            <div class="flex text-yellow-400 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">
+                        "دورة الذكاء الاصطناعي كانت رائعة! الشهادة ساعدتني في الحصول على وظيفة أحلامي في شركة تقنية عالمية."
+                    </p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8">
+                    <div class="flex items-center mb-6">
+                        <img src="https://picsum.photos/60?random=2" alt="Student" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-lg lang-en hidden">Sarah Johnson</h4>
+                            <h4 class="font-bold text-lg lang-ar">سارة جونسون</h4>
+                            <p class="text-gray-300 text-sm lang-en hidden">Cybersecurity Analyst</p>
+                            <p class="text-gray-300 text-sm lang-ar">محللة أمن سيبراني</p>
+                            <div class="flex text-yellow-400 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 lang-en hidden">
+                        "The cybersecurity courses are comprehensive and practical. The certificate helped me get promoted at work."
+                    </p>
+                    <p class="text-gray-300 lang-ar">
+                        "دورات الأمن السيبراني شاملة وعملية. الشهادة ساعدتني في الحصول على ترقية في العمل."
+                    </p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8">
+                    <div class="flex items-center mb-6">
+                        <img src="https://picsum.photos/60?random=3" alt="Student" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-lg">محمد علي</h4>
+                            <p class="text-gray-300 text-sm">مطور ويب</p>
+                            <div class="flex text-yellow-400 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">
+                        "أفضل منصة للتعلم المجاني! المحتوى عالي الجودة والشهادات معترف بها دولياً. أنصح بها بشدة."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="bg-gradient-to-r from-primary to-secondary rounded-2xl p-12 text-center text-white">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-6 lang-en hidden">
+                    Start Your Learning Journey Today
+                </h2>
+                <h2 class="text-3xl lg:text-4xl font-bold mb-6 lang-ar">
+                    ابدأ رحلة التعلم الخاصة بك اليوم
+                </h2>
+                
+                <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90 lang-en hidden">
+                    Join over 100,000 students worldwide. Learn in-demand tech skills and get certified for free.
+                </p>
+                <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90 lang-ar">
+                    انضم إلى أكثر من 100,000 طالب حول العالم. تعلم مهارات التكنولوجيا المطلوبة واحصل على شهادات مجاناً.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-white text-primary hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold text-lg transition duration-300 lang-en hidden">
+                        <i class="fas fa-user-plus mr-2"></i>Sign Up Free
+                    </button>
+                    <button class="bg-white text-primary hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold text-lg transition duration-300 lang-ar">
+                        <i class="fas fa-user-plus ml-2"></i>سجل مجاناً
+                    </button>
+                    
+                    <button class="bg-transparent border-2 border-white hover:bg-white hover:text-primary px-8 py-3 rounded-lg font-semibold text-lg transition duration-300 lang-en hidden">
+                        <i class="fas fa-play-circle mr-2"></i>Browse Courses
+                    </button>
+                    <button class="bg-transparent border-2 border-white hover:bg-white hover:text-primary px-8 py-3 rounded-lg font-semibold text-lg transition duration-300 lang-ar">
+                        <i class="fas fa-play-circle ml-2"></i>تصفح الدورات
+                    </button>
+                </div>
+                
+                <div class="mt-8 flex flex-wrap justify-center gap-6">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold">500+</div>
+                        <div class="text-white/80 lang-en hidden">Free Courses</div>
+                        <div class="text-white/80 lang-ar">دورة مجانية</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold">100K+</div>
+                        <div class="text-white/80 lang-en hidden">Students</div>
+                        <div class="text-white/80 lang-ar">طالب</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold">50+</div>
+                        <div class="text-white/80 lang-en hidden">Partner Companies</div>
+                        <div class="text-white/80 lang-ar">شركة شريكة</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold">24/7</div>
+                        <div class="text-white/80 lang-en hidden">Support</div>
+                        <div class="text-white/80 lang-ar">دعم فني</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-primary text-white p-2 rounded-lg mr-3">
+                            <i class="fas fa-graduation-cap text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">TechLearn</h3>
+                    </div>
+                    <p class="text-gray-400 mb-6 lang-en hidden">
+                        Free technology courses with certified exams and recognized certificates from top global platforms.
+                    </p>
+                    <p class="text-gray-400 mb-6 lang-ar">
+                        دورات تكنولوجيا مجانية مع امتحانات معتمدة وشهادات معترف بها من أفضل المنصات العالمية.
+                    </p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="bg-gray-800 hover:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-6 lang-en hidden">Quick Links</h4>
+                    <h4 class="text-xl font-bold mb-6 lang-ar">روابط سريعة</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-en hidden">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-ar">الرئيسية</a></li>
+                        
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-en hidden">All Courses</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-ar">جميع الدورات</a></li>
+                        
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-en hidden">Certificates</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-ar">الشهادات</a></li>
+                        
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-en hidden">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-ar">من نحن</a></li>
+                        
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-en hidden">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-ar">اتصل بنا</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-6 lang-en hidden">Categories</h4>
+                    <h4 class="text-xl font-bold mb-6 lang-ar">الفئات</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-en hidden">Artificial Intelligence</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-ar">الذكاء الاصطناعي</a></li>
+                        
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-en hidden">Programming</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-ar">البرمجة</a></li>
+                        
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-en hidden">Cybersecurity</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-ar">الأمن السيبراني</a></li>
+                        
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-en hidden">Data Science</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-ar">علم البيانات</a></li>
+                        
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-en hidden">Web Development</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300 lang-ar">تطوير الويب</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold mb-6 lang-en hidden">Contact Info</h4>
+                    <h4 class="text-xl font-bold mb-6 lang-ar">معلومات الاتصال</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-primary mt-1 ml-3"></i>
+                            <span class="text-gray-400 lang-en hidden">support@techlearn.com</span>
+                            <span class="text-gray-400 lang-ar">support@techlearn.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone text-primary mt-1 ml-3"></i>
+                            <span class="text-gray-400 lang-en hidden">+1 (555) 123-4567</span>
+                            <span class="text-gray-400 lang-ar">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 ml-3"></i>
+                            <span class="text-gray-400 lang-en hidden">123 Tech Street, Silicon Valley, CA</span>
+                            <span class="text-gray-400 lang-ar">123 شارع التكنولوجيا، وادي السيليكون، كاليفورنيا</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-8">
+                        <h5 class="font-bold mb-4 lang-en hidden">Subscribe to Newsletter</h5>
+                        <h5 class="font-bold mb-4 lang-ar">اشترك في النشرة البريدية</h5>
+                        <div class="flex">
+                            <input type="email" placeholder="Your Email" class="bg-gray-800 text-white px-4 py-3 rounded-r-lg w-full focus:outline-none focus:ring-2 focus:ring-primary lang-en hidden" dir="ltr">
+                            <input type="email" placeholder="بريدك الإلكتروني" class="bg-gray-800 text-white px-4 py-3 rounded-l-lg w-full focus:outline-none focus:ring-2 focus:ring-primary lang-ar" dir="rtl">
+                            <button class="bg-primary hover:bg-secondary px-4 py-3 rounded-lg font-semibold transition duration-300 lang-en hidden">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                            <button class="bg-primary hover:bg-secondary px-4 py-3 rounded-lg font-semibold transition duration-300 lang-ar">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400 lang-en hidden">
+                    © 2024 TechLearn. All rights reserved. | 
+                    <a href="#" class="hover:text-white transition duration-300">Privacy Policy</a> | 
+                    <a href="#" class="hover:text-white transition duration-300">Terms of Service</a>
+                </p>
+                <p class="text-gray-400 lang-ar">
+                    © 2024 TechLearn. جميع الحقوق محفوظة. | 
+                    <a href="#" class="hover:text-white transition duration-300">سياسة الخصوصية</a> | 
+                    <a href="#" class="hover:text-white transition duration-300">شروط الخدمة</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Define courses data
+        const courses = [
+            {
+                "id": 1,
+                "title_en": "Introduction to Artificial Intelligence",
+                "title_ar": "مقدمة في الذكاء الاصطناعي",
+                "description_en": "Learn the fundamentals of AI, machine learning, and neural networks. Includes practical projects and final certification exam.",
+                "description_ar": "تعلم أساسيات الذكاء الاصطناعي، التعلم الآلي، والشبكات العصبية. يتضمن مشاريع عملية وامتحان شهادة نهائي.",
+                "category": "ai",
+                "duration": "8 weeks",
+                "level": "Beginner",
+                "students": "15,234",
+                "rating": 4.8,
+                "certificate": true,
+                "exam": true,
+                "partner": "Google",
+                "image": "https://picsum.photos/400/250?random=4"
+            },
+            {
+                "id": 2,
+                "title_en": "Python Programming Masterclass",
+                "title_ar": "دورة إتقان برمجة بايثون",
+                "description_en": "Complete Python programming course from basics to advanced topics. Includes 10+ projects and certification exam.",
+                "description_ar": "دورة برمجة بايثون كاملة من الأساسيات إلى المواضيع المتقدمة. تتضمن 10+ مشاريع وامتحان شهادة.",
+                "category": "programming",
+                "duration": "10 weeks",
+                "level": "All Levels",
+                "students": "28,567",
+                "rating": 4.9,
+                "certificate": true,
+                "exam": true,
+                "partner": "Microsoft",
+                "image": "https://picsum.photos/400/250?random=5"
+            },
+            {
+                "id": 3,
+                "title_en": "Cybersecurity Fundamentals",
+                "title_ar": "أساسيات الأمن السيبراني",
+                "description_en": "Learn essential cybersecurity concepts, tools, and techniques. Includes hands-on labs and certification exam.",
+                "description_ar": "تعلم مفاهيم وأدوات وتقنيات الأمن السيبراني الأساسية. يتضمن مختبرات عملية وامتحان شهادة.",
+                "category": "cybersecurity",
+                "duration": "6 weeks",
+                "level": "Beginner",
+                "students": "12,489",
+                "rating": 4.7,
+                "certificate": true,
+                "exam": true,
+                "partner": "IBM",
+                "image": "https://picsum.photos/400/250?random=6"
+            },
+            {
+                "id": 4,
+                "title_en": "Web Development Bootcamp",
+                "title_ar": "معسكر تطوير الويب",
+                "description_en": "Full-stack web development with HTML, CSS, JavaScript, React, and Node.js. Includes final project and certification.",
+                "description_ar": "تطوير ويب كامل مع HTML، CSS، JavaScript، React، وNode.js. يتضمن مشروع نهائي وشهادة.",
+                "category": "programming",
+                "duration": "12 weeks",
+                "level": "Intermediate",
+                "students": "34,892",
+                "rating": 4.9,
+                "certificate": true,
+                "exam": true,
+                "partner": "AWS",
+                "image": "https://picsum.photos/400/250?random=7"
+            },
+            {
+                "id": 5,
+                "title_en": "Machine Learning Specialization",
+                "title_ar": "تخصص التعلم الآلي",
+                "description_en": "Advanced machine learning algorithms and applications. Includes real-world projects and industry certification.",
+                "description_ar": "خوارزميات وتطبيقات التعلم الآلي المتقدمة. يتضمن مشاريع من العالم الحقيقي وشهادة صناعية.",
+                "category": "ai",
+                "duration": "14 weeks",
+                "level": "Advanced",
+                "students": "9,876",
+                "rating": 4.8,
+                "certificate": true,
+                "exam": true,
+                "partner": "Google",
+                "image": "https://picsum.photos/400/250?random=8"
+            },
+            {
+                "id": 6,
+                "title_en": "Ethical Hacking Certification",
+                "title_ar": "شهادة الاختراق الأخلاقي",
+                "description_en": "Learn ethical hacking techniques and cybersecurity testing. Includes practical labs and certification exam.",
+                "description_ar": "تعلم تقنيات الاختراق الأخلاقي واختبارات الأمن السيبراني. يتضمن مختبرات عملية وامتحان شهادة.",
+                "category": "cybersecurity",
+                "duration": "8 weeks",
+                "level": "Intermediate",
+                "students": "7,543",
+                "rating": 4.6,
+                "certificate": true,
+                "exam": true,
+                "partner": "Linux Foundation",
+                "image": "https://picsum.photos/400/250?random=9"
+            }
+        ];
+
+        // Language state
+        let currentLang = 'ar';
+
+        // DOM elements
+        const langToggle = document.getElementById('langToggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const coursesContainer = document.getElementById('coursesContainer');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCourses();
+            setupEventListeners();
+        });
+
+        // Render courses
+        function renderCourses() {
+            coursesContainer.innerHTML = '';
+            
+            courses.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.className = 'bg-white rounded-xl shadow-lg overflow-hidden course-card';
+                
+                const badgeColor = course.category === 'ai' ? 'bg-purple-100 text-purple-800' : 
+                                 course.category === 'cybersecurity' ? 'bg-green-100 text-green-800' : 
+                                 'bg-blue-100 text-blue-800';
+                
+                const categoryText = course.category === 'ai' ? 
+                    (currentLang === 'en' ? 'AI' : 'ذكاء اصطناعي') :
+                    course.category === 'cybersecurity' ? 
+                    (currentLang === 'en' ? 'Cybersecurity' : 'أمن سيبراني') :
+                    (currentLang === 'en' ? 'Programming' : 'برمجة');
+                
+                courseCard.innerHTML = `
+                    <div class="relative">
+                        <img src="${course.image}" alt="${currentLang === 'en' ? course.title_en : course.title_ar}" class="w-full h-48 object-cover" loading="lazy">
+                        <div class="absolute top-4 left-4">
+                            <span class="${badgeColor} px-3 py-1 rounded-full text-xs font-semibold">
+                                ${categoryText}
+                            </span>
+                        </div>
+                        ${course.certificate ? `
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-semibold flex items-center">
+                                <i class="fas fa-award mr-1"></i>
+                                <span class="lang-en ${currentLang === 'en' ? '' : 'hidden'}">Certified</span>
+                                <span class="lang-ar ${currentLang === 'ar' ? '' : 'hidden'}">معتمد</span>
+                            </span>
+                        </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-dark">
+                                <span class="lang-en ${currentLang === 'en' ? '' : 'hidden'}">${course.title_en}</span>
+                                <span class="lang-ar ${currentLang === 'ar' ? '' : 'hidden'}">${course.title_ar}</span>
+                            </h3>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                <span class="font-bold">${course.rating}</span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4 text-sm">
+                            <span class="lang-en ${currentLang === 'en' ? '' : 'hidden'}">${course.description_en}</span>
+                            <span class="lang-ar ${currentLang === 'ar' ? '' : 'hidden'}">${course.description_ar}</span>
+                        </p>
+                        
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-4 space-x-reverse">
+                                <div class="flex items-center">
+                                    <i class="fas fa-clock text-gray-400 mr-2"></i>
+                                    <span class="text-sm text-gray-600">${course.duration}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-user-graduate text-gray-400 mr-2"></i>
+                                    <span class="text-sm text-gray-600">${course.students}</span>
+                                </div>
+                            </div>
+                            <div class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-xs font-semibold">
+                                ${course.level}
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-university text-primary mr-2"></i>
+                                <span class="text-sm font-medium">${course.partner}</span>
+                            </div>
+                            ${course.exam ? `
+                            <div class="flex items-center">
+                                <i class="fas fa-file-alt text-green-600 mr-2"></i>
+                                <span class="text-sm text-green-600 font-medium lang-en ${currentLang === 'en' ? '' : 'hidden'}">Exam Included</span>
+                                <span class="text-sm text-green-600 font-medium lang-ar ${currentLang === 'ar' ? '' : 'hidden'}">يشمل امتحان</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <button class="bg-primary hover:bg-secondary text-white px-6 py-2 rounded-lg font-semibold transition duration-300 flex items-center lang-en ${currentLang === 'en' ? '' : 'hidden'}">
+                                <i class="fas fa-play-circle mr-2"></i> Start Course
+                            </button>
+                            <button class="bg-primary hover:bg-secondary text-white px-6 py-2 rounded-lg font-semibold transition duration-300 flex items-center lang-ar ${currentLang === 'ar' ? '' : 'hidden'}">
+                                <i class="fas fa-play-circle ml-2"></i> ابدأ الدورة
+                            </button>
+                            
+                            <button class="border border-primary text-primary hover:bg-primary hover:text-white px-6 py-2 rounded-lg font-semibold transition duration-300 flex items-center lang-en ${currentLang === 'en' ? '' : 'hidden'}">
+                                <i class="fas fa-info-circle mr-2"></i> Details
+                            </button>
+                            <button class="border border-primary text-primary hover:bg-primary hover:text-white px-6 py-2 rounded-lg font-semibold transition duration-300 flex items-center lang-ar ${currentLang === 'ar' ? '' : 'hidden'}">
+                                <i class="fas fa-info-circle ml-2"></i> التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                coursesContainer.appendChild(courseCard);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Language toggle
+            langToggle.addEventListener('click', function() {
+                currentLang = currentLang === 'ar' ? 'en' : 'ar';
+                
+                // Update all language-specific elements
+                document.querySelectorAll('.lang-ar').forEach(el => {
+                    el.classList.toggle('hidden');
+                });
+                
+                document.querySelectorAll('.lang-en').forEach(el => {
+                    el.classList.toggle('hidden');
+                });
+                
+                // Update direction
+                document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+                document.documentElement.lang = currentLang;
+                
+                // Re-render courses with new language
+                renderCourses();
+            });
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Navigation links
+            document.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // In a real application, this would navigate to the actual page
+                    alert(currentLang === 'ar' ? 'سيتم التنقل إلى الصفحة المطلوبة في التطبيق الحقيقي' : 'Navigation would occur in a real application');
+                });
+            });
+
+            // All buttons
+            document.querySelectorAll('button').forEach(button => {
+                if (!button.id) { // Don't add to toggle buttons
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        // In a real application, this would trigger the appropriate action
+                        const buttonText = button.textContent.trim();
+                        alert(currentLang === 'ar' ? `سيتم تنفيذ الإجراء: ${buttonText}` : `Action would be performed: ${buttonText}`);
+                    });
+                }
+            });
+        }
+    </script>
+</body>
+</html>
